@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve | Bella Vista</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Bella Vista</a>
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/reserve" class="nav-cta">Reserve a Table</a></li>
+    </ul>
+</nav>
+
+<header class="page-header">
+    <p class="eyebrow center">Get In Touch</p>
+    <h1>Reserve, Ask, or Join Us</h1>
+</header>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-wrap">
+        {% for msg in messages %}
+        <div class="flash-error">{{ msg }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endwith %}
+
+
+
+<section class="ticket-wrap">
+    <form class="ticket" action="/reserve" method="POST">
+
+        <!-- LEFT STUB: pick what you're here for -->
+        <div class="ticket-stub">
+            <p class="ticket-label">This is a</p>
+
+            <label class="ticket-radio">
+                <input type="radio" name="purpose" value="reservation" checked onclick="showFields('reservation')">
+                Table Reservation
+            </label>
+            <label class="ticket-radio">
+                <input type="radio" name="purpose" value="contact" onclick="showFields('contact')">
+                General Inquiry
+            </label>
+            <label class="ticket-radio">
+                <input type="radio" name="purpose" value="signup" onclick="showFields('signup')">
+                Membership Sign-up
+            </label>
+
+            <div class="ticket-stamp">BV</div>
+        </div>
+
+        <!-- Perforated divider between stub and main form -->
+        <div class="ticket-perforation"></div>
+
+        <!-- RIGHT SIDE: main form fields -->
+        <div class="ticket-main">
+
+            <!-- Fields needed for ALL purposes -->
+            <div class="form-row">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your name">
+            </div>
+
+            <div class="form-row-split">
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-row">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX">
+                </div>
+            </div>
+
+            <!-- Only shown when "Table Reservation" is selected -->
+            <div id="fields-reservation" class="conditional-fields">
+                <div class="form-row-split">
+                    <div class="form-row">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                    <div class="form-row">
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time">
+                    </div>
+                    <div class="form-row">
+                        <label for="guests">Guests</label>
+                        <input type="number" id="guests" name="guests" min="1" max="20" value="2">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Only shown when "General Inquiry" is selected -->
+            <div id="fields-contact" class="conditional-fields" style="display:none;">
+                <div class="form-row">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="What's this about?">
+                </div>
+                <div class="form-row">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="3" placeholder="Tell us more..."></textarea>
+                </div>
+            </div>
+
+            <!-- Only shown when "Membership Sign-up" is selected -->
+            <div id="fields-signup" class="conditional-fields" style="display:none;">
+                <p class="signup-note">Join Bella Vista's table for early access to seasonal menus, wine tastings, and priority reservations. No extra details needed — just confirm below.</p>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full">Submit</button>
+        </div>
+
+    </form>
+</section>
+
+<footer class="footer">
+    <div class="footer-col">
+        <h4>Bella Vista</h4>
+        <p>12 Trattoria Lane<br>Coimbatore, Tamil Nadu</p>
+    </div>
+    <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Tue&ndash;Sun: 12pm &ndash; 11pm<br>Closed Mondays</p>
+    </div>
+    <div class="footer-col">
+        <h4>Contact</h4>
+        <p>hello@bellavista.com<br>+91 98765 43210</p>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Bella Vista Restaurant. All rights reserved.</p>
+</footer>
+
+<script>
+    // This function shows only the field group matching the selected purpose,
+    // and hides the other two. Beginner note: this just toggles CSS display.
+    function showFields(purpose) {
+        document.getElementById('fields-reservation').style.display = (purpose === 'reservation') ? 'block' : 'none';
+        document.getElementById('fields-contact').style.display = (purpose === 'contact') ? 'block' : 'none';
+        document.getElementById('fields-signup').style.display = (purpose === 'signup') ? 'block' : 'none';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Bella Vista</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Bella Vista</a>
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/admin">Admin</a></li>
+        <li><a href="/reserve" class="nav-cta">Reserve a Table</a></li>
+    </ul>
+</nav>
+
+<header class="page-header">
+    <p class="eyebrow center">Restaurant Owner View</p>
+    <h1>Admin Dashboard</h1>
+</header>
+
+<section class="admin-page">
+
+    <!-- ===== STAT CARDS ===== -->
+    <div class="stat-grid">
+        <div class="stat-card">
+            <span class="stat-number">{{ total_customers }}</span>
+            <span class="stat-label">Total Customers</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ total_reservations }}</span>
+            <span class="stat-label">Reservations</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ contact_customers }}</span>
+            <span class="stat-label">Inquiries</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ signup_customers }}</span>
+            <span class="stat-label">Members</span>
+        </div>
+    </div>
+
+    <!-- ===== GENERAL INQUIRIES ===== -->
+    <div class="admin-table-wrap" style="margin-bottom: 40px;">
+        <h2 class="section-title" style="margin-bottom: 20px;">General Inquiries</h2>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Received</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                    {% if customer.source == 'contact' %}
+                    <tr>
+                        <td>{{ customer.name }}</td>
+                        <td>{{ customer.email }}</td>
+                        <td style="white-space: pre-line;">{{ customer.message }}</td>
+                        <td>{{ customer.created_at.strftime('%d %b %Y') }}</td>
+                        <td>
+                            <form action="{{ url_for('update_status', customer_id=customer.id) }}" method="POST">
+                                <select name="status" class="status-select status-{{ customer.status }}" onchange="this.form.submit()">
+                                    <option value="yet_to_start" {% if customer.status == 'yet_to_start' %}selected{% endif %}>Yet to Start</option>
+                                    <option value="in_progress" {% if customer.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="resolved" {% if customer.status == 'resolved' %}selected{% endif %}>Resolved</option>
+                                </select>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endif %}
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align:center; padding: 30px; color:#8a7c68;">
+                        No inquiries yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ===== CUSTOMER TABLE ===== -->
+    <div class="admin-table-wrap">
+        <h2 class="section-title" style="margin-bottom: 20px;">All Customers</h2>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Source</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.id }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>
+                        <span class="source-tag source-{{ customer.source }}">{{ customer.source }}</span>
+                    </td>
+                    <td>{{ customer.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align:center; padding: 30px; color:#8a7c68;">
+                        No customers yet. Submissions from the Reserve page will appear here.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<footer class="footer">
+    <p class="footer-bottom">&copy; 2026 Bella Vista Restaurant. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

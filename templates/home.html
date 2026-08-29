@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Vista | Italian Trattoria</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <a href="/" class="logo">Bella Vista</a>
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/reserve" class="nav-cta">Reserve a Table</a></li>
+    </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="eyebrow">Est. 2010 &middot; Coimbatore</p>
+        <h1>Fine dining,<br><em>rooted in tradition.</em></h1>
+        <p class="hero-sub">Handmade pasta, wood-fired mains, and a wine list built over a decade — served the way a trattoria should.</p>
+        <div class="hero-buttons">
+            <a href="/reserve" class="btn btn-gold">Reserve a Table</a>
+            <a href="/menu" class="btn btn-outline">View Menu</a>
+        </div>
+    </div>
+</header>
+
+<!-- ===== THE RITUAL (3-step story, order matters here) ===== -->
+<section class="ritual">
+    <div class="ritual-step">
+        <span class="ritual-number">01</span>
+        <h3>Arrive</h3>
+        <p>Settle into a candlelit room built for long, unhurried evenings.</p>
+    </div>
+    <div class="ritual-step">
+        <span class="ritual-number">02</span>
+        <h3>Taste</h3>
+        <p>Pasta rolled by hand, daily. Mains finished over an open flame.</p>
+    </div>
+    <div class="ritual-step">
+        <span class="ritual-number">03</span>
+        <h3>Savor</h3>
+        <p>A dessert, a last glass of wine, no bill rushed to your table.</p>
+    </div>
+</section>
+
+<!-- ===== SIGNATURE DISHES ===== -->
+<section class="signature">
+    <p class="eyebrow center">From the Kitchen</p>
+    <h2 class="section-title center">Tonight's Signatures</h2>
+
+    <div class="dish-grid">
+        <div class="dish-card">
+            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" alt="Handmade tagliatelle">
+            <h4>Tagliatelle al Tartufo</h4>
+            <p>Hand-rolled ribbons, black truffle, aged parmesan.</p>
+        </div>
+        <div class="dish-card">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Wood-fired steak">
+            <h4>Bistecca alla Fiorentina</h4>
+            <p>Wood-fired, dry-aged, finished with rosemary oil.</p>
+        </div>
+        <div class="dish-card">
+    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" alt="Tiramisu">
+    <h4>Tiramisu della Casa</h4>
+    <p>Espresso-soaked sponge, mascarpone, cocoa.</p>
+</div>
+    </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-banner">
+    <h2>Tables fill fast on weekends.</h2>
+    <a href="/reserve" class="btn btn-gold">Reserve Your Table</a>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-col">
+        <h4>Bella Vista</h4>
+        <p>12 Trattoria Lane<br>Coimbatore, Tamil Nadu</p>
+    </div>
+    <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Tue&ndash;Sun: 12pm &ndash; 11pm<br>Closed Mondays</p>
+    </div>
+    <div class="footer-col">
+        <h4>Contact</h4>
+        <p>hello@bellavista.com<br>+91 98765 43210</p>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Bella Vista Restaurant. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
